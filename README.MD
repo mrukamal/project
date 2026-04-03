@@ -60,6 +60,7 @@ mvn test
 ### Posts
 - `GET /api/v1/posts`: Get all posts.
 - `GET /api/v1/posts/{id}`: Get post by ID.
+- `GET /api/v1/posts/member/{memberId}?take={n}`: Get posts by member ID with optional limit (default 10).
 - `POST /api/v1/posts`: Create a new post.
 - `POST /api/v1/posts/search`: Search posts by message content.
 - `PUT /api/v1/posts/{id}`: Update a post.
@@ -88,6 +89,22 @@ You can import the following JSON into Postman to get started with the API:
 			"name": "Members",
 			"item": [
 				{
+					"name": "Get All Members",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/api/v1/members"
+					}
+				},
+				{
+					"name": "Get Member by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/api/v1/members/1"
+					}
+				},
+				{
 					"name": "Create Member",
 					"request": {
 						"method": "POST",
@@ -101,26 +118,32 @@ You can import the following JSON into Postman to get started with the API:
 								}
 							}
 						},
-						"url": {
-							"raw": "http://localhost:8080/api/v1/members",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8080",
-							"path": [
-								"api",
-								"v1",
-								"members"
-							]
-						}
+						"url": "http://localhost:8080/api/v1/members"
 					}
 				},
 				{
-					"name": "Get All Members",
+					"name": "Update Member",
 					"request": {
-						"method": "GET",
-						"url": "http://localhost:8080/api/v1/members"
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Updated\",\n    \"email\": \"john.updated@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8080/api/v1/members/1"
+					}
+				},
+				{
+					"name": "Delete Member",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:8080/api/v1/members/1"
 					}
 				}
 			]
@@ -129,20 +152,47 @@ You can import the following JSON into Postman to get started with the API:
 			"name": "Posts",
 			"item": [
 				{
-					"name": "Create Post",
+					"name": "Get All Posts",
 					"request": {
-						"method": "POST",
+						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"message\": \"Hello, world!\",\n    \"memberId\": 1\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": "http://localhost:8080/api/v1/posts"
+					}
+				},
+				{
+					"name": "Get Post by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/api/v1/posts/1"
+					}
+				},
+				{
+					"name": "Get Posts by Member ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/posts/member/1?take=5",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"posts",
+								"member",
+								"1"
+							],
+							"query": [
+								{
+									"key": "take",
+									"value": "5"
+								}
+							]
+						}
 					}
 				},
 				{
@@ -161,12 +211,70 @@ You can import the following JSON into Postman to get started with the API:
 						},
 						"url": "http://localhost:8080/api/v1/posts/search"
 					}
+				},
+				{
+					"name": "Create Post",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"Hello, world!\",\n    \"memberId\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8080/api/v1/posts"
+					}
+				},
+				{
+					"name": "Update Post",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"Updated post message\",\n    \"memberId\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8080/api/v1/posts/1"
+					}
+				},
+				{
+					"name": "Delete Post",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:8080/api/v1/posts/1"
+					}
 				}
 			]
 		},
 		{
 			"name": "Comments",
 			"item": [
+				{
+					"name": "Get All Comments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/api/v1/comments"
+					}
+				},
+				{
+					"name": "Get Comment by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/api/v1/comments/1"
+					}
+				},
 				{
 					"name": "Create Comment",
 					"request": {
@@ -182,6 +290,48 @@ You can import the following JSON into Postman to get started with the API:
 							}
 						},
 						"url": "http://localhost:8080/api/v1/comments"
+					}
+				},
+				{
+					"name": "Reply to Comment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"I agree!\",\n    \"memberId\": 1,\n    \"postId\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8080/api/v1/comments/1/reply"
+					}
+				},
+				{
+					"name": "Update Comment",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"Updated comment message\",\n    \"memberId\": 1,\n    \"postId\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8080/api/v1/comments/1"
+					}
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:8080/api/v1/comments/1"
 					}
 				}
 			]
